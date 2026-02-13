@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💖</title>
+  <style>
+    :root{
+      --pink-1:#ffd1dc;
+      --pink-2:#ff7aa8;
+      --pink-3:#ff4d88;
+      --white:#ffffff;
+      --ink:#2b2b2b;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(900px 500px at 20% 20%, rgba(255,255,255,0.85), rgba(255,255,255,0)),
+        radial-gradient(700px 400px at 80% 30%, rgba(255,255,255,0.70), rgba(255,255,255,0)),
+        linear-gradient(135deg, var(--pink-1), #ffe9f0, var(--white));
+      overflow:hidden;
+    }
+
+    /* floating hearts */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:0.35;
+      filter: blur(0px);
+    }
+    .heart{
+      position:absolute;
+      font-size:24px;
+      animation: floatUp linear infinite;
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(20vh) translateX(0) rotate(0deg); opacity:0; }
+      10%{ opacity:1; }
+      to{ transform: translateY(-120vh) translateX(60px) rotate(18deg); opacity:0; }
+    }
+
+    .card{
+      width:min(520px, 92vw);
+      background:rgba(255,255,255,0.86);
+      border:1px solid rgba(255,122,168,0.30);
+      border-radius:24px;
+      box-shadow: 0 18px 60px rgba(255,77,136,0.18);
+      padding:28px 22px;
+      text-align:center;
+      position:relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .sticker{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-size:44px;
+      margin-bottom:10px;
+      animation: pop 1.6s ease-in-out infinite;
+    }
+    @keyframes pop{
+      0%,100%{ transform: translateY(0) scale(1); }
+      50%{ transform: translateY(-2px) scale(1.03); }
+    }
+    .sticker .heartEmoji{ filter: drop-shadow(0 6px 10px rgba(255,77,136,0.25)); }
+
+    h1{
+      margin:8px 0 14px;
+      font-size:26px;
+      line-height:1.25;
+      letter-spacing:0.2px;
+    }
+
+    .sub{
+      margin:0 0 18px;
+      font-size:14px;
+      opacity:0.8;
+    }
+
+    .buttonArea{
+      position:relative;
+      width:min(360px, 86vw);
+      height:86px;
+      margin:14px auto 8px;
+    }
+
+    button{
+      border:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
+      user-select:none;
+      position:absolute;
+      top:18px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.08);
+    }
+    button:active{ transform: scale(0.98); }
+
+    #yesBtn{
+      left:16px;
+      background: linear-gradient(135deg, var(--pink-2), var(--pink-3));
+      color:var(--white);
+    }
+    #yesBtn:hover{ transform: translateY(-1px); box-shadow: 0 16px 30px rgba(255,77,136,0.22); }
+
+    #noBtn{
+      right:16px;
+      background:#ffffff;
+      color:var(--ink);
+      border:1px solid rgba(0,0,0,0.08);
+    }
+
+    .note{
+      margin-top:10px;
+      font-size:12px;
+      opacity:0.75;
+    }
+
+    /* Celebration */
+    #celebration{
+      display:none;
+      text-align:center;
+    }
+    #celebration h2{
+      margin:10px 0 8px;
+      font-size:24px;
+    }
+    #celebration p{
+      margin:0 0 14px;
+      opacity:0.85;
+    }
+    .dude{
+      font-size:62px;
+      margin:10px 0 6px;
+      animation: bounce 1s ease-in-out infinite;
+      filter: drop-shadow(0 10px 14px rgba(255,77,136,0.18));
+    }
+    @keyframes bounce{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-6px); }
+    }
+    .sparkles{
+      font-size:26px;
+      letter-spacing:6px;
+      animation: twinkle 0.9s ease-in-out infinite;
+      opacity:0.95;
+    }
+    @keyframes twinkle{
+      0%,100%{ transform: scale(1); opacity:0.85; }
+      50%{ transform: scale(1.06); opacity:1; }
+    }
+
+    canvas{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      display:none;
+    }
+
+    .fadeOut{ animation: fadeOut 0.35s ease forwards; }
+    @keyframes fadeOut{
+      to{ opacity:0; transform: translateY(6px); }
+    }
+    .fadeIn{ animation: fadeIn 0.45s ease forwards; }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <canvas id="fw"></canvas>
+
+  <div class="card" id="card">
+    <div id="question">
+      <div class="sticker">
+        <span>🧸</span>
+        <span class="heartEmoji">💗</span>
+        <span>🐰</span>
+      </div>
+      <h1> Daymouchti will you be my Valentine?</h1>
+      <p class="sub">I promise snacks, laughs, and too much love.</p>
+
+      <div class="buttonArea" id="buttonArea">
+        <button id="yesBtn" type="button">Yes 💖</button>
+        <button id="noBtn" type="button">No</button>
+      </div>
+
+      <div class="note">no seems a little bit shy 😈</div>
+    </div>
+
+    <div id="celebration" class="fadeIn">
+      <div class="dude">🕺</div>
+      <div class="sparkles">🎆 🎇 🎆</div>
+      <h2>Yaaay! 💗</h2>
+      <p>Happy Valentine’s Day, Daymouuchti.</p>
+	<h3> Love u to the moon and back 💗</h3>
+      <div class="sparkles">✨ 💞 ✨</div>
+    </div>
+  </div>
+
+  <script>
+    // Floating background hearts
+    (function heartsBg(){
+      const wrap = document.getElementById("hearts");
+      const icons = ["💗","💖","💕","💘","💞","❤️"];
+      const n = 18;
+      for(let i=0;i<n;i++){
+        const s = document.createElement("div");
+        s.className = "heart";
+        s.textContent = icons[Math.floor(Math.random()*icons.length)];
+        s.style.left = Math.random()*100 + "vw";
+        s.style.top = (70 + Math.random()*60) + "vh";
+        s.style.animationDuration = (7 + Math.random()*7) + "s";
+        s.style.animationDelay = (-Math.random()*10) + "s";
+        s.style.fontSize = (18 + Math.random()*18) + "px";
+        wrap.appendChild(s);
+      }
+    })();
+
+    // Make the "No" button run away
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const area  = document.getElementById("buttonArea");
+
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+    function moveNoButton(){
+      const areaRect = area.getBoundingClientRect();
+      const noRect = noBtn.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      const maxX = areaRect.width - noRect.width;
+      const maxY = areaRect.height - noRect.height;
+
+      let x, y, tries = 0;
+      do{
+        x = Math.random() * maxX;
+        y = Math.random() * maxY;
+        tries++;
+        // avoid overlapping the Yes button zone
+        const noLeft = areaRect.left + x;
+        const noTop  = areaRect.top  + y;
+        const overlap =
+          !(noLeft + noRect.width < yesRect.left ||
+            noLeft > yesRect.right ||
+            noTop + noRect.height < yesRect.top ||
+            noTop > yesRect.bottom);
+        if(!overlap) break;
+      }while(tries < 12);
+
+      noBtn.style.left = clamp(x, 0, maxX) + "px";
+      noBtn.style.top  = clamp(y, 0, maxY) + "px";
+      noBtn.style.right = "auto";
+    }
+
+    // Run away on hover or touch
+    ["mouseenter","pointerenter"].forEach(ev => noBtn.addEventListener(ev, moveNoButton));
+    noBtn.addEventListener("touchstart", function(e){
+      e.preventDefault();
+      moveNoButton();
+    }, {passive:false});
+    noBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Celebration fireworks (canvas particles)
+    const canvas = document.getElementById("fw");
+    const ctx = canvas.getContext("2d");
+    let W, H, particles = [], running = false;
+
+    function resize(){
+      W = canvas.width  = window.innerWidth * devicePixelRatio;
+      H = canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width  = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function burst(cx, cy){
+      const count = 90;
+      for(let i=0;i<count;i++){
+        const a = Math.random() * Math.PI * 2;
+        const sp = (1.5 + Math.random()*4.5) * devicePixelRatio;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(a)*sp,
+          vy: Math.sin(a)*sp,
+          life: 70 + Math.random()*30,
+          age: 0
+        });
+      }
+    }
+
+    function tick(){
+      if(!running) return;
+      ctx.clearRect(0,0,W,H);
+
+      // soft fade
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(0,0,W,H);
+
+      particles = particles.filter(p => p.age < p.life);
+      for(const p of particles){
+        p.age++;
+        p.vy += 0.03 * devicePixelRatio;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const t = 1 - (p.age / p.life);
+        const r = (2.2 + 2.2*t) * devicePixelRatio;
+
+        // random-ish pink tones without hardcoding per-particle palettes
+        const alpha = 0.9 * t;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255, ${Math.floor(120 + 100*Math.random())}, ${Math.floor(160 + 80*Math.random())}, ${alpha})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function startFireworks(){
+      canvas.style.display = "block";
+      running = true;
+      particles = [];
+      // initial bursts
+      for(let i=0;i<5;i++){
+        burst(Math.random()*W, (0.15 + Math.random()*0.35)*H);
+      }
+      tick();
+      // periodic bursts
+      const interval = setInterval(() => {
+        if(!running){ clearInterval(interval); return; }
+        burst(Math.random()*W, (0.12 + Math.random()*0.45)*H);
+      }, 650);
+      // stop after a while (still looks nice)
+      setTimeout(() => { running = false; }, 9000);
+    }
+
+    // Yes button behavior
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      const q = document.getElementById("question");
+      const c = document.getElementById("celebration");
+      q.classList.add("fadeOut");
+      setTimeout(() => {
+        q.style.display = "none";
+        c.style.display = "block";
+        startFireworks();
+      }, 320);
+    });
+
+    // Put the No button in a random spot at start for fun
+    moveNoButton();
+  </script>
+</body>
